@@ -1,0 +1,122 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derby Jackpot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background-color: #f0f0f0;
+            padding: 10px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+        }
+        .pool-info {
+            margin-top: 20px;
+        }
+        .pool-info p {
+            margin-bottom: 10px;
+        }
+        .bet-form {
+            margin-top: 20px;
+        }
+        .bet-form label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        .bet-form input[type="number"] {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        .bet-form button {
+            width: 100%;
+            height: 40px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .bet-form button:hover {
+            background-color: #3e8e41;
+        }
+        #bet-result {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Derby Jackpot</h1>
+        </div>
+        <div class="pool-info">
+            <p>Pool Size: ₦10,000,000</p>
+            <p>Entry Fee: ₦500</p>
+            <p>Bookmaker's Commission: 20%</p>
+        </div>
+        <div class="bet-form">
+            <label for="bet-amount">Enter Bet Amount (1-10):</label>
+            <input type="number" id="bet-amount" name="bet-amount" min="1" max="10">
+            <button id="place-bet">Place Bet</button>
+        </div>
+        <div id="bet-result"></div>
+    </div>
+
+    <script>
+        const placeBetButton = document.getElementById('place-bet');
+        const betResultDiv = document.getElementById('bet-result');
+        const betAmountInput = document.getElementById('bet-amount');
+
+        placeBetButton.addEventListener('click', () => {
+            const betAmount = parseInt(betAmountInput.value);
+            if (isNaN(betAmount) || betAmount < 1 || betAmount > 10) {
+                betResultDiv.innerHTML = 'Invalid bet amount. Please enter a value between 1 and 10.';
+                betResultDiv.style.backgroundColor = '#ffcccc';
+                return;
+            }
+
+            // Simulate bet placement
+            const betResult = Math.random() < 0.4 ? 'win' : 'lose';
+            if (betResult === 'win') {
+                const winnings = betAmount * 500 * 2; // Assuming 1:1 payout
+                betResultDiv.innerHTML = `You won! Your bet of ₦${betAmount * 500} has been credited to your account. Your winnings are ₦${winnings}.`;
+                betResultDiv.style.backgroundColor = black;'#ccffcc';         
+            } else {
+                betResultDiv.innerHTML = `You lost. Better luck next time!`;
+                betResultDiv.style.backgroundColor = '#ffcccc';
+            }
+        });
+
+        betAmountInput.addEventListener('input', () => {
+            const betAmount = parseInt(betAmountInput.value);
+            if (isNaN(betAmount) || betAmount < 1 || betAmount > 10) {
+                betAmountInput.style.borderColor = 'red';
+            } else {
+                betAmountInput.style.borderColor = '#ccc';
+            }
+        });
+    </script>
+</body>
